@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/portofolio.html", destination: "/portofolio" },
       { source: "/tentang.html", destination: "/tentang" },
       { source: "/kontak.html", destination: "/kontak" },
+      { source: "/proyek.html", destination: "/proyek" },
       ...PRODUCT_SLUGS.map((slug) => ({
         source: `/produk-${slug}.html`,
         destination: `/produk/${slug}`,
