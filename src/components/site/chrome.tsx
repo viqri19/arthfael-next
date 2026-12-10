@@ -11,7 +11,19 @@ const NAV = [
 ] as const;
 
 /* ------------------------------------------------------------------ Header */
-export function Header({ instagram }: { instagram?: string }) {
+export function Header({
+  active = "/",
+  instagram,
+  ctaLabel = "Mulai Proyek",
+  ctaHref = "/kontak.html",
+  ctaBlank = false,
+}: {
+  active?: string;
+  instagram?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaBlank?: boolean;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -42,7 +54,7 @@ export function Header({ instagram }: { instagram?: string }) {
           <div className="navbar__options">
             <nav className="nav-desktop" aria-label="Navigasi utama">
               {NAV.map(([label, href]) => (
-                <a key={href} href={href} className={href === "/" ? "active" : undefined}>
+                <a key={href} href={href} className={href === active ? "active" : undefined}>
                   {label}
                 </a>
               ))}
@@ -74,8 +86,13 @@ export function Header({ instagram }: { instagram?: string }) {
           ))}
         </nav>
         <div className="offcanvas__bottom">
-          <a href="/kontak.html" className="btn btn--primary" onClick={() => setOpen(false)}>
-            Mulai Proyek
+          <a
+            href={ctaHref}
+            className="btn btn--primary"
+            onClick={() => setOpen(false)}
+            {...(ctaBlank ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {ctaLabel}
           </a>
           <div className="offcanvas__social" id="ocSocial">
             {ig ? (
