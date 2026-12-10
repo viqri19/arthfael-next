@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   // Dukungan URL lama berekstensi .html (agar tautan lama/backlink tetap berfungsi).
   async rewrites() {
     return [
+      { source: "/admin", destination: "/admin.html" },
       { source: "/layanan.html", destination: "/layanan" },
       { source: "/portofolio.html", destination: "/portofolio" },
       { source: "/tentang.html", destination: "/tentang" },
