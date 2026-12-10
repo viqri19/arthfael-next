@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARTHFAEL.ID — Next.js (Full-stack)
 
-## Getting Started
+Migrasi bertahap situs **ARTHFAEL.ID** (PT Arthfael Creative Media) dari versi
+vanilla (HTML + `node:http` + SQLite) ke **Next.js 16 (App Router) + React 19 +
+TypeScript + Tailwind CSS 4**, tetap memakai **SQLite** (`node:sqlite` bawaan Node 22+).
 
-First, run the development server:
+> Repo vanilla lama tetap utuh. Proyek ini adalah tujuan migrasi bertahap.
+
+## Status migrasi
+
+| Halaman | Status |
+|---|---|
+| **Beranda** (`/`) | ✅ Selesai — Hero, About (visi/misi), Portofolio (filter), Layanan, Solusi (carousel), Tim, Testimoni, Klien, Kontak (form → WhatsApp + API), Footer, preloader, custom cursor, GSAP/ScrollTrigger |
+| Layanan | ⏳ Belum |
+| Portofolio | ⏳ Belum |
+| Tentang | ⏳ Belum |
+| Kontak | ⏳ Belum |
+| Produk (POS/HRIS/WENATA) | ⏳ Belum |
+| Proyek (detail) | ⏳ Belum |
+| Admin (login + CRUD + upload) | ⏳ Belum |
+
+## Menjalankan (development)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Catatan: buka lewat **http://localhost:3000** (bukan `127.0.0.1`) agar resource
+> dev Next tidak diblokir. `allowedDevOrigins` sudah diatur untuk mengizinkan
+> `127.0.0.1` juga.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Database dibaca dari `data/arthfael.db` (salinan dari versi lama). Bisa dioverride
+lewat env `DB_PATH`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build & produksi
 
-## Learn More
+```bash
+npm run build
+node .next/standalone/server.js   # setelah menyalin .next/static & public
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Docker
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+docker build -t arthfael-next .
+docker run -p 8080:3000 -v arthfael_data:/app/data -v arthfael_uploads:/app/public/uploads \
+  -e ADMIN_PASSWORD=rahasia arthfael-next
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Arsitektur
 
-## Deploy on Vercel
+- `src/lib/db.ts` — koneksi `node:sqlite` tunggal.
+- `src/lib/content.ts` — query konten publik (identik dengan server lama, termasuk
+  filter testimoni & solusi).
+- `src/lib/motion.ts` — mesin animasi GSAP + ScrollTrigger (fallback bila
+  `prefers-reduced-motion`).
+- `src/app/api/content` & `src/app/api/contact` — Route Handlers.
+- `src/components/home/*` — komponen per-seksi Beranda.
+- `src/app/globals.css` — CSS asli (diporting verbatim) + Tailwind.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Prinsip yang dipertahankan
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Identitas visual: hitam, font **Inter**, aksen `#ff7425`.
+- Konten tetap terlihat tanpa JS (SSR), animasi menghormati `prefers-reduced-motion`.
+- Konten dapat diedit via DB/admin (di fase berikutnya).

@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local data (SQLite DB + secrets) — jangan di-commit
+/data
+
+# QA / screenshot artifacts
+/_shots
 
 # vercel
 .vercel
