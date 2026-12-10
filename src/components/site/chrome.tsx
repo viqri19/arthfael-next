@@ -107,6 +107,39 @@ export function Header({
   );
 }
 
+/* ------------------------------------------------------- SimplePreloader */
+/** Preloader ringkas (spinner) — dipakai halaman dalam seperti Portofolio. */
+export function SimplePreloader() {
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const pre = document.getElementById("preloader");
+    if (!pre) return;
+    let hidden = false;
+    const hide = () => {
+      if (hidden) return;
+      hidden = true;
+      pre.classList.add("done");
+      setTimeout(() => {
+        pre.style.display = "none";
+      }, 700);
+    };
+    const onLoad = () => setTimeout(hide, 500);
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad);
+    const safe = setTimeout(hide, 2600);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      clearTimeout(safe);
+    };
+  }, []);
+  if (gone) return null;
+  return (
+    <div id="preloader">
+      <div className="loader-ring"></div>
+    </div>
+  );
+}
+
 /* ---------------------------------------------------------------- Preloader */
 export function Preloader() {
   const [gone, setGone] = useState(false);
