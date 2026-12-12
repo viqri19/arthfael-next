@@ -153,7 +153,11 @@ export function Preloader() {
       seen = false;
     }
     if (seen) {
-      pre.remove();
+      // Jangan hapus node manual (pre.remove()) — React juga akan meng-unmount
+      // node ini saat setGone(true), sehingga removeChild gagal ("node is not a
+      // child of this node") dan memicu layar "This page couldn't load" saat refresh.
+      // Cukup sembunyikan; biarkan React yang membersihkan DOM-nya.
+      pre.style.display = "none";
       setGone(true);
       return;
     }
